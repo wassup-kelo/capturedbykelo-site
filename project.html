@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project — CapturedbyKelo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed, a photographer's book: one project per spread
+   IDEA a printed portfolio spread: film frame on top, stills laid out beneath, credits in the margin
+   PICTURE the 16:9 film frame, full width, with the stills grid under it
+   COLOUR AND TYPE white paper, black ink, one caption grey; Instrument Serif + Inter Tight
+   LAYOUT title and facts across the top, film full width, write-up beside credits, stills in columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#f3f3f1);--mute:light-dark(#6f6f6c,#9a9a96);--line:light-dark(#e3e3e0,#262624);--tile:light-dark(#111,#1b1b1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s ease}
+a:hover img,figure:hover img,.film:hover video,.vfilm:hover video{filter:grayscale(0)}
+.band{padding-block:clamp(32px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+.label{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:clamp(20px,3vw,36px);font-size:14px;color:var(--mute)}
+.label b{color:var(--ink);font-weight:500}
+.link{border-bottom:1px solid currentColor;padding-bottom:2px}
+.link:hover{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-block:22px 0;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.brand{font-family:'Instrument Serif',Georgia,serif;font-size:26px;letter-spacing:-.01em}
+nav{display:flex;gap:clamp(16px,2.4vw,32px);font-size:15px;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--mute);white-space:nowrap}
+nav a:hover,nav a.on{color:var(--ink)}
+@media(max-width:600px){.top{flex-direction:column;gap:10px}}
+</style>
+<header>
+  <div class="top">
+    <a class="brand" href="index.html">CapturedbyKelo</a>
+    <nav aria-label="Main">
+      <a class="on" href="index.html#work">Work</a><a href="index.html#photo-film">Photo</a><a href="index.html#photo-film">Film</a><a href="services.html">Services</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.crumbs{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--mute);margin-bottom:clamp(24px,4vw,48px)}
+.crumbs a:hover{color:var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,4vw,64px);align-items:end}
+h1{font-size:clamp(48px,7.4vw,100px);line-height:.96}
+.sub{margin:16px 0 0;font-size:18px;color:var(--mute)}
+.facts{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;font-size:15px}
+.facts div{border-top:1px solid var(--line);padding-block:10px}
+.facts dt{color:var(--mute);font-size:13px}
+.facts dd{margin:2px 0 0}
+@media(max-width:720px){.head{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:clamp(24px,3vw,40px)">
+  <div class="in">
+    <div class="crumbs"><a href="index.html#work">← All work</a><span id="count"></span></div>
+    <div class="head">
+      <div><h1 id="title">Project</h1><p class="sub" id="sub"></p></div>
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </div>
+</section>
+
+<style>
+.filmwrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.film{display:block;position:relative;max-width:1240px;margin:0 auto;aspect-ratio:16/9;overflow:hidden;background:var(--tile);color:#fff}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:1px solid #fff;display:grid;place-items:center;transition:transform .3s ease}
+.play::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.film:hover .play{transform:scale(1.06)}
+.film .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:16px;padding:16px 20px;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.empty{display:grid;place-items:center;text-align:center;padding:24px;aspect-ratio:16/9;max-width:1240px;margin:0 auto;border:1px dashed var(--line);color:var(--mute);font-size:15px}
+.empty b{display:block;color:var(--ink);font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,36px);margin-bottom:8px}
+.empty code{font-family:inherit;color:var(--ink);overflow-wrap:anywhere}
+.film video{position:absolute;inset:0}
+.snd{position:absolute;right:14px;top:14px;z-index:2;min-height:40px;padding:0 16px;border-radius:40px;border:1px solid rgba(255,255,255,.85);background:rgba(0,0,0,.35);color:#fff;font:500 13px/1 'Inter Tight',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.snd:hover{background:rgba(0,0,0,.6)}
+.snd:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.snd::before{content:"";width:0;height:0;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.snd[aria-pressed=true]::before{width:8px;height:10px;border:0;border-left:3px solid #fff;border-right:3px solid #fff;box-sizing:border-box}
+.vsplit{max-width:1240px;margin:0 auto clamp(40px,6vw,96px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
+.vfilm{position:relative;aspect-ratio:9/16;max-height:86svh;overflow:hidden;background:var(--tile);color:#fff}
+.vfilm .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:14px 16px;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.vside .story{grid-template-columns:1fr;gap:28px}
+.vsplit.reel{margin-top:clamp(40px,6vw,96px)}
+.loop{position:absolute;left:16px;top:14px;font-size:12px;color:#fff;opacity:.85}
+@media(max-width:720px){.vsplit{grid-template-columns:1fr}.vfilm{max-height:none;max-width:420px;width:100%;margin:0 auto}}
+@media(max-width:600px){.play{width:60px;height:60px}.play::after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px}.empty{aspect-ratio:auto;min-height:220px}}
+</style>
+<section class="filmwrap" id="filmslot" aria-label="Film"></section>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px)}
+.story p{margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(24px,2.6vw,34px);line-height:1.2;letter-spacing:-.01em;max-width:30ch}
+.credits a,.credits div{display:flex;justify-content:space-between;gap:16px;padding-block:11px;border-top:1px solid var(--line);font-size:15px}
+.credits span:first-child{color:var(--mute)}
+.credits span:last-child{text-align:right}
+.credits a span:last-child{border-bottom:1px solid currentColor}
+@media(max-width:720px){.story{grid-template-columns:1fr}}
+</style>
+<section class="band" id="storyband">
+  <div class="in">
+    <div class="label"><b>About the project</b><span id="role"></span></div>
+    <div class="story"><p id="text"></p><div class="credits" id="credits"></div></div>
+  </div>
+</section>
+
+<style>
+.stills{columns:3 280px;column-gap:10px}
+.stills figure{margin:0 0 10px;break-inside:avoid;overflow:hidden;background:var(--tile)}
+.stills img{height:auto}
+</style>
+<section class="band" id="stillsband">
+  <div class="in">
+    <div class="label"><b>Stills</b><span id="stillcount"></span></div>
+    <div class="stills" id="stills"></div>
+  </div>
+</section>
+
+<style>
+.next{display:block;background:var(--ink);color:var(--bg)}
+.next .in{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.next small{display:block;font-size:14px;color:color-mix(in srgb,var(--bg) 60%,var(--ink));margin-bottom:10px}
+.next h2{font-size:clamp(44px,7vw,96px);line-height:.95}
+.next .arrow{font-size:clamp(32px,4vw,56px);font-family:'Instrument Serif',Georgia,serif;transition:transform .3s ease}
+.next:hover .arrow{transform:translateX(8px)}
+footer{background:var(--ink);color:color-mix(in srgb,var(--bg) 55%,var(--ink));font-size:13px;padding-block:0 calc(20px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid color-mix(in srgb,var(--bg) 20%,var(--ink));padding-top:16px}
+footer a{border-bottom:1px solid currentColor}
+</style>
+<a class="band next" id="next" href="#"><div class="in"><div><small>Next project</small><h2 id="nexttitle"></h2></div><span class="arrow">→</span></div></a>
+<footer><div class="in"><span>© 2026 CapturedbyKelo</span><span>capturedbykelo@gmail.com · <a href="index.html#contact">Contact</a></span></div></footer>
+
+<script>
+{
+const IG='https://instagram.com/capturedbykelo';
+const st=(pre,n,alts)=>alts.map((a,i)=>['assets/stills/'+pre+'-'+String(i+1).padStart(2,'0')+'.jpg',a]);
+const P=[
+  {s:'durand',t:'Durand Bernarr',sub:'WorldPride at Melkweg, Amsterdam',client:'WorldPride 2026',place:'Melkweg, Club Chrome',year:'2026',role:'Film and photo',
+   film:{video:'assets/film/kenaan.mp4',poster:'assets/film/kenaan.jpg',v:true,label:'Live at Melkweg'},
+   stills:st('durand',9,['Portrait against the Melkweg poster wall','Profile, head tilted back','On stage under the DURAND BERNARR screen','Open jacket, hand on chest','Side lean against the poster wall','Hand on heart, sunglasses','Head tilted, arm on the wall','Hands clasped, straight on','Soundcheck, from the floor']),
+   text:'Grammy-winning artist Durand Bernarr live at Club Chrome during WorldPride. I covered the night on film and stills, from the crowd to the stage.',
+   credits:[['Film and photo','Kelo'],['Venue','Melkweg, Amsterdam']]},
+  {s:'limo',t:'Limoblaze',sub:'Live concert, Rotterdam',client:'Salt and Light',place:'Rotterdam',year:'2026',role:'Film',
+   film:{video:'assets/film/limo88.mp4',poster:'assets/film/limo88.jpg',label:'Live, graded from C-Log 3'},
+   stills:[...st('limo88',4,['Profile, mic close','Eyes up, wide on the stage','Hand raised to the crowd','Low angle, mid-verse']),...st('limoraw',5,['Arms wide under blue light','Singing into the red wash','Hand raised to the crowd','Eyes up, mic close','Close on stage with the lyrics behind'])],
+   text:'Limoblaze\u2019s gospel concert in Rotterdam, filmed for Salt and Light. I shot it in C-Log 3, cut the recap and graded everything in my own look.',
+   credits:[['Film, edit and grade','Kelo'],['Client','Salt and Light']]},
+  {s:'whatuprg',t:'WHATUPRG',sub:'Live set at the Limoblaze concert',client:'Salt and Light',place:'Rotterdam',year:'2026',role:'Film',
+   film:{video:'assets/film/whatuprg30.mp4',poster:'assets/film/whatuprg.jpg',label:'Live, graded from C-Log 3'},
+   stills:st('whatuprg',6,['Arms up under his name','Hand out to the crowd','Standing still before the drop','Leaning into the verse by the drums','Arm raised, mid-verse','Wide on stage with the band']),
+   text:'WHATUPRG\u2019s set on the Limoblaze night in Rotterdam. Shot in C-Log 3 from the front of the stage and graded with my own power grade: teal shadows, warm light, deep blacks.',
+   credits:[['Film and grade','Kelo'],['Event','Limoblaze, Salt and Light']]},
+  {s:'moa',t:'Muziek op Afstand',sub:'Live brass band set',client:'Muziek op Afstand',place:'Amsterdam',year:'2026',role:'Film',
+   film:{video:'assets/film/moa.mp4',poster:'assets/film/moa.jpg',label:'Live set'},
+   stills:st('moa',5,['Snare drummer in the patterned vest','Saxophone up close','Sousaphone and sax','Drummer mid-beat','Sax solo']),
+   text:'A live set from brass band Muziek op Afstand: sousaphone, saxophones and drums, filmed up close on stage.',
+   credits:[['Film','Kelo'],['Band','Muziek op Afstand']]},
+  {s:'mazk',t:'MAZK',sub:'Move With Confidence, lookbook',client:'MAZK',place:'Studio',year:'2026',role:'Photo',
+   stills:st('mazk',9,['Portrait in the camo-sleeve tee','Close portrait, tee graphic','Hands and sleeve detail','Standing look, leather trousers','Both models seated and standing','Reflection in the standing mirror','Denim look on a stool','Denim look, crouched pose','Flat lay of the tee']),
+   text:'A lookbook for clothing brand MAZK and its Move With Confidence drop. Two looks: the camo-sleeve tee on a dark backdrop, the denim set on light.',
+   credits:[['Photography','Kelo'],['Brand','MAZK']]},
+  {s:'adam',t:'A’DAM Music School',sub:'Masterclass recap',client:'A’DAM Music School',place:'Amsterdam',year:'2026',role:'Film',
+   film:{video:'assets/film/adam.mp4',poster:'assets/film/adam.jpg',v:true,label:'Recap, 1:30'},
+   text:'A recap film of a workshop day at A’DAM Music School, told in the words of the teacher who led it.',
+   credits:[['Film and edit','Kelo'],['Client','A’DAM Music School']]},
+  {s:'ruach',t:'RUACH Conference',sub:'Event film and drone, Brussels',client:'RUACH Conferences',place:'Brussels',year:'2026',role:'Videography and drone',
+   film:{video:'assets/film/ruach.mp4',poster:'assets/film/ruach.jpg',label:'Event cut, 0:47'},
+   stills:[...st('ruachcine',6,['Guitarist under the stage light','Drummer behind the kit','Hands raised in the crowd','On stage, facing the hall','Keys under the spotlight','Preaching from the pulpit']),['assets/ruached.jpg','Vertical reel still, You’ve been Ruached'],['assets/camera_ruach.jpg','Filming the main stage']],
+   text:'Worship nights and talks in Brussels, filmed for Radiant Media. My drone footage features in the official RUACH 26 announcement.',
+   credits:[['Videography','Kelo'],['Production','Radiant Media'],['RUACH 26 promo','https://www.instagram.com/reel/DVWmSs-iFWs/'],['Brussels Media Day','https://www.instagram.com/reel/DLvK8ZNMbP3/']]},
+  {s:'afroday',t:'Afro Day',sub:'Short film',client:'',place:'',year:'2026',role:'Film',
+   film:{video:'assets/film/afroday.mp4',poster:'assets/film/afroday.jpg',label:'Short film, 3:24'},
+   text:'A night-time short about culture and the stories passed down from one generation to the next, shot on the street with the people who carry them.',
+   credits:[['Direction, camera and edit','Kelo']]},
+  {s:'nesh',t:'Nesh x Sanity TV',sub:'Behind the scenes, studio shoot',client:'Sanity TV',place:'Studio',year:'2026',role:'BTS film',
+   film:{video:'assets/film/nesh.mp4',poster:'assets/film/nesh.jpg',label:'BTS cut, 0:36'},
+   reel:{video:'assets/film/neshv.mp4',poster:'assets/film/neshv.jpg',label:'Vertical cut, 0:35'},
+   stills:st('nesh',12,['Nesh alone on the white cyc','The full cast lined up under the lights','Crew in silhouette against the cyc','Film stock and cameras on the table','Medium-format camera in hand','Lighting from behind the curtain','The empty studio before the shoot','Crew setting up the lights','Talking it through on the cyc','Shooting film on set','Smiling between shots','Gimbal on the talent']),
+   text:'Behind the scenes of Nesh\u2019s shoot with Sanity TV: the gear on the table, the white cyc, the light setups and the full cast on set.',
+   credits:[['BTS film','Kelo'],['For','Sanity TV']]},
+  {s:'sap',t:'Weet je nog',sub:'Sap editie',client:'Weet je nog',place:'',year:'2026',role:'Camera',
+   film:{video:'assets/film/sap.mp4',poster:'assets/film/sap.jpg',label:'Morning run'},
+   stills:st('sap',6,['Night run down the street','Get ready with me in the mirror','Checking her phone','Kitchen talk at the counter','On the phone in the kitchen','Stretching after the run']),
+   text:'Camera for the Sap editie of Weet je nog: a night run, get ready with me, the office and conversations in the kitchen.',
+   credits:[['Camera','Kelo']]},
+  {s:'jayway',t:'Jay-Way',sub:'ZoFM recap and portraits',client:'Jay-Way',place:'Amsterdam',year:'2026',role:'Film and photo',
+   film:{video:'assets/film/zofm.mp4',poster:'assets/film/zofm.jpg',label:'ZoFM recap, 3:38'},
+   stills:st('jayway',4,['Standing under the OBA sign','Wide frame with scooters','Full-length portrait at the entrance','Wide street view of the building']),
+   text:'A recap film for Jay-Way at ZoFM, built from the night and the people in it, plus street portraits in front of OBA Next Lab.',
+   credits:[['Film, edit and photo','Kelo'],['Artist','Jay-Way']]},
+  {s:'gaya',t:'Fitness shoot',sub:'Activewear with Gaya',client:'',place:'Studio',year:'2026',role:'Photo',
+   stills:st('gaya',9,['Grey set, standing','Pink set, hands on hips','Grey set, hands behind head','Seated stretch','Lying pose on white','Zip jacket, phone in hand','Zip jacket, close','Olive set, low angle','Olive set, close']),
+   text:'Four activewear looks on a clean white backdrop: standing, stretching and floor work, lit for true white.',
+   credits:[['Photography','Kelo'],['Model','Gaya']]},
+  {s:'inholland',t:'Hogeschool Inholland',sub:'Campus reels and drone',client:'Hogeschool Inholland',place:'Inholland campus',year:'',role:'Film and drone',
+   film:{poster:'assets/inholland_wave.jpg',url:'https://www.instagram.com/hogeschoolinholland/',label:'Campus reels',where:'Instagram'},
+   stills:[['assets/inholland_aerial.jpg','Drone view over the courtyard'],['assets/inholland_wave.jpg','Students waving up at the drone']],
+   text:'Campus reels for Inholland, mixing ground footage with drone shots over the courtyard.',
+   credits:[['Film and drone','Kelo'],['Client','Hogeschool Inholland'],['See the reels','https://www.instagram.com/hogeschoolinholland/']]},
+  {s:'courtside',t:'BV Hoofddorp',sub:'Basketball, courtside',client:'BV Hoofddorp',place:'Hoofddorp',year:'',role:'Photo',
+   stills:[['assets/stills/bvh-01.jpg','Tip-off in the sports hall'],['assets/stills/bvh-02.jpg','Hands before the game'],['assets/bv6.jpg','The jump ball'],['assets/bv1.jpg','Number 12 walking on'],['assets/bv4.jpg','Waiting at the free-throw line'],['assets/bv2.jpg','Between plays'],['assets/bv5.jpg','The layup'],['assets/bv3.jpg','On the dribble']],
+   text:'Game-day photos for basketball club BV Hoofddorp, shot from the sideline: the waiting, the walk on, the jump ball and the layup.',
+   credits:[['Photography','Kelo'],['Club','BV Hoofddorp']]},
+  {s:'roma',t:'Roma',sub:'Portrait and lifestyle',client:'',place:'',year:'',role:'Photo',
+   stills:[['assets/bv8.jpg','Roma on stone steps'],['assets/roma.jpg','Roma seated by a window'],['assets/stills/roma-01.jpg','Leaning back in the sun'],['assets/stills/roma-02.jpg','At a table among the plants'],['assets/stills/roma-03.jpg','Sunglasses up, between the plants']],
+   text:'A portrait and lifestyle session with Roma, shot in natural light around windows and stone steps.',
+   credits:[['Photography','Kelo'],['Model','Roma']]},
+  {s:'armel',t:'Armel The Barber Studio',sub:'Monthly content, Hoofddorp',client:'Armel The Barber Studio',place:'Hoofddorp',year:'Ongoing',role:'Film and photo',
+   film:{video:'assets/film/armel.mp4',poster:'assets/film/armel.jpg',label:'Studio content'},
+   stills:st('armel',8,['Clippers on a fresh fade','Cut in progress by the mirror','Lining up the edges','Checking the shape','Finishing touches','Beard trim, close','Fade with the studio behind','Front view under the track lights']),
+   text:'A monthly content retainer for a Hoofddorp barber studio: the cuts, the clients and the room, shot and edited every month.',
+   credits:[['Film and photo','Kelo'],['Client','Armel The Barber Studio']]},
+  {s:'live',t:'Live sets',sub:'DJ and vocals',client:'',place:'',year:'2026',role:'Photo',
+   stills:st('live',5,['DJ behind the decks','Peace sign at the IRL wall','On the mic by the window','Mid-verse, hand out','Arms wide to the room']),
+   text:'Live sets shot up close: a DJ behind the decks and a vocalist working the mic, mostly in black and white.',
+   credits:[['Photography','Kelo']]},
+  {s:'jump',t:'Long jump',sub:'Athletics, trackside',client:'',place:'',year:'2026',role:'Photo',
+   stills:st('jump',2,['Mid-air over the pit','Full stretch into the sand']),
+   text:'Trackside at an athletics meet, catching the long jump in the air.',
+   credits:[['Photography','Kelo']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const host=u=>u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0].replace('.com','');
+const vid=f=>`<video src="${esc(f.video)}" poster="${esc(f.poster)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(f.label)}"></video><button class="snd" type="button" aria-pressed="false">Sound on</button>`;
+const credits=p=>p.credits.map(c=>/^https?:/.test(c[1])
+    ? `<a href="${esc(c[1])}"><span>${esc(c[0])}</span><span>${esc(host(c[1]))} ↗</span></a>`
+    : `<div><span>${esc(c[0])}</span><span>${esc(c[1])}</span></div>`).join('');
+
+function show(){
+  const slug=(location.hash||'#durand').slice(1);
+  const i=Math.max(0,P.findIndex(p=>p.s===slug));
+  const p=P[i];
+  document.title=p.t+' — CapturedbyKelo';
+  $('title').textContent=p.t;
+  $('sub').textContent=p.sub;
+  $('count').textContent=(i+1)+' of '+P.length;
+  $('role').textContent=p.role;
+  $('facts').innerHTML=[['Client',p.client],['Where',p.place],['Year',p.year],['Work',p.role]].filter(f=>f[1]).map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
+  const f=p.film;
+  let story=true;
+  if(f&&f.v){
+    story=false;
+    $('filmslot').innerHTML=`<div class="vsplit"><div class="vfilm">${vid(f)}<span class="cap"><span>${esc(f.label)}</span></span></div><div class="vside"><div class="label"><b>About the project</b><span>${esc(p.role)}</span></div><div class="story"><p>${esc(p.text)}</p><div class="credits">${credits(p)}</div></div></div></div>`;
+  } else if(f&&f.video){
+    $('filmslot').innerHTML=`<div class="film">${vid(f)}<span class="cap"><span>${esc(f.label)}</span><span></span></span></div>`;
+    if(p.reel){
+      story=false;
+      $('filmslot').innerHTML+=`<div class="vsplit reel"><div class="vfilm">${vid(p.reel)}<span class="cap"><span>${esc(p.reel.label)}</span></span></div><div class="vside"><div class="label"><b>About the project</b><span>${esc(p.role)}</span></div><div class="story"><p>${esc(p.text)}</p><div class="credits">${credits(p)}</div></div></div></div>`;
+    }
+  } else if(f){
+    $('filmslot').innerHTML=`<a class="film" href="${esc(f.url)}"><img src="${esc(f.poster)}" alt="${esc(f.label)}"><span class="play"></span><span class="cap"><span>${esc(f.label)}</span><span>Watch on ${esc(f.where)} ↗</span></span></a>`;
+  } else if(!(p.stills||[]).length){
+    $('filmslot').innerHTML=`<div class="empty"><div><b>Film and stills go here</b>Drop them in <code>Documents / CBK Website / ${esc(p.s)}</code> and this page fills in.</div></div>`;
+  } else $('filmslot').innerHTML='';
+  const pairs=[...$('filmslot').querySelectorAll('.snd')].map(b=>[b.previousElementSibling,b]);
+  const setS=(v,b,on)=>{v.muted=!on;b.textContent=on?'Sound off':'Sound on';b.setAttribute('aria-pressed',String(on))};
+  pairs.forEach(([v,b])=>b.onclick=()=>{const on=v.muted;pairs.forEach(([w,c])=>setS(w,c,false));if(on){setS(v,b,true);v.currentTime=0;v.play().catch(()=>{})}});
+  $('storyband').hidden=!story;
+  $('text').textContent=p.text;
+  $('credits').innerHTML=credits(p);
+  const sl=p.stills||[];
+  $('stillsband').hidden=!sl.length;
+  $('stillsband').style.paddingTop=story?'0':'';
+  $('stillcount').textContent=sl.length+(sl.length===1?' frame':' frames');
+  $('stills').style.cssText=sl.length<3?`columns:${sl.length};max-width:${sl.length*420}px`:'';
+  $('stills').innerHTML=sl.map(s=>`<figure><img src="${esc(s[0])}" alt="${esc(s[1])}" loading="lazy"></figure>`).join('');
+  const n=P[(i+1)%P.length];
+  $('next').href='#'+n.s;
+  $('nexttitle').textContent=n.t;
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>

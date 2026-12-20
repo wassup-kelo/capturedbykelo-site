@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CapturedbyKelo — Film and photo</title>
+<meta property="og:title" content="CapturedbyKelo — Film and photo">
+<meta property="og:description" content="Kelo is a filmmaker and photographer in the Netherlands, shooting events, artists and brands.">
+<meta property="og:image" content="https://capturedbykelo.com/assets/stills/durand-05.jpg">
+<meta property="og:url" content="https://capturedbykelo.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Kelo is a filmmaker and photographer in the Netherlands, shooting events, artists and brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a working photographer's book, black ink on white paper
+   IDEA a contact sheet: numbered frames of photo and film printed side by side, the work does the talking
+   PICTURE the first screen's full-width strip of frames, stills and film frames mixed at their true shapes
+   COLOUR pure white paper, black ink, one grey for captions; night is the same sheet inverted
+   TYPE Instrument Serif for display, Inter Tight for text and captions
+   LAYOUT laptop: title across the top, contact strip full width beneath; phone: title, strip as a swipeable row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#f3f3f1);--mute:light-dark(#6f6f6c,#9a9a96);--line:light-dark(#e3e3e0,#262624);--tile:light-dark(#111,#1b1b1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s ease}
+a:hover img,.frame:hover img,a:hover video,.frame:hover video{filter:grayscale(0)}
+.ph video{position:absolute;inset:0}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(36px,4.6vw,56px)}
+.label{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:clamp(24px,3vw,40px);font-size:14px;color:var(--mute)}
+.label b{color:var(--ink);font-weight:500}
+.link{border-bottom:1px solid currentColor;padding-bottom:2px}
+.link:hover{color:var(--mute)}
+
+header{padding-block:22px 0;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.brand{font-family:'Instrument Serif',Georgia,serif;font-size:26px;letter-spacing:-.01em}
+nav{display:flex;gap:clamp(16px,2.4vw,32px);font-size:15px;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--mute);white-space:nowrap}
+nav a:hover{color:var(--ink)}
+
+.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.hero-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px;align-items:end}
+h1{font-size:clamp(52px,8.2vw,112px);line-height:.96}
+.facts{margin:0;font-size:15px;display:grid;gap:10px}
+.facts div{display:grid;grid-template-columns:90px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:10px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.avail::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin-right:8px;vertical-align:1px}
+
+.sheet{margin-top:clamp(32px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.strip{display:flex;gap:10px;height:clamp(300px,40vw,420px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:1240px;margin:0 auto}
+.strip::-webkit-scrollbar{display:none}
+.frame{flex:0 0 auto;height:100%;display:flex;flex-direction:column;scroll-snap-align:start;gap:8px}
+.frame .ph{position:relative;flex:1;overflow:hidden;background:var(--tile)}
+.frame figcaption{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);white-space:nowrap}
+.frame figcaption b{color:var(--ink);font-weight:500}
+.play{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;border:1px solid #fff;display:grid;place-items:center}
+.play::after{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.tc{position:absolute;left:12px;top:12px;font-size:12px;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.sheet-ctl{max-width:1240px;margin:14px auto 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.sheet-ctl div{display:flex;gap:8px}
+.sheet-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+.sheet-ctl button:hover{border-color:var(--ink)}
+
+.rows{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:48px minmax(0,1.3fr) minmax(0,1fr) 150px 72px;gap:20px;align-items:center;padding-block:16px;border-top:1px solid var(--line)}
+.row .n{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.row h3{font-size:clamp(24px,2.6vw,32px)}
+.row .d{color:var(--mute);font-size:15px}
+.row .k{font-size:14px}
+.row .th{width:72px;height:54px;overflow:hidden;background:var(--tile);position:relative}
+.row .th.blank::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.row:hover h3{font-style:italic}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photos a{aspect-ratio:4/5;overflow:hidden;background:var(--tile)}
+.film{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.film .wide{grid-column:1/-1;aspect-ratio:16/9}
+.film .sm{aspect-ratio:16/9}
+.film .ph{position:relative;overflow:hidden;background:var(--tile)}
+.reels{grid-column:1/-1;margin-top:8px}
+.reels a{display:flex;justify-content:space-between;gap:16px;padding-block:12px;border-top:1px solid var(--line);font-size:15px}
+.reels a span:last-child{color:var(--mute);white-space:nowrap}
+.reels a:hover span:first-child{text-decoration:underline}
+.col-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.col-h h2{font-size:clamp(32px,3.4vw,44px)}
+.col-h span{color:var(--mute);font-size:14px}
+
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.svc div{border-top:1px solid var(--ink);padding-top:16px}
+.svc h3{font-size:30px}
+.price{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(44px,5vw,64px);line-height:1;margin:18px 0 6px;white-space:nowrap}
+.price small{font-family:'Inter Tight',sans-serif;font-size:14px;color:var(--mute);margin-left:6px}
+.svc p{margin:12px 0 0;color:var(--mute)}
+.terms{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:clamp(28px,3vw,44px);font-size:15px}
+.terms span b{font-weight:500}
+.terms span{color:var(--mute)}
+
+.about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about .pics{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px;align-items:end}
+.about .pics figure{margin:0}
+.about .pic{margin:0;aspect-ratio:4/5;overflow:hidden;background:var(--tile)}
+.about figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.about blockquote{margin:0 0 24px;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(30px,3.4vw,44px);line-height:1.1;letter-spacing:-.01em}
+.about p{max-width:60ch;margin:0 0 24px}
+.clients{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(21px,2.2vw,28px);line-height:1.3;margin:0;border-top:1px solid var(--line);padding-top:20px;overflow-wrap:anywhere}
+.clients span{color:var(--mute);padding-inline:.3em}
+
+.contact{background:var(--ink);color:var(--bg)}
+.contact .label{border-color:var(--bg);color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
+.contact .label b{color:var(--bg)}
+.contact h2{font-size:clamp(56px,9vw,128px);line-height:.95}
+.mail{display:inline-block;margin-top:clamp(24px,3vw,40px);font-family:'Instrument Serif',Georgia,serif;font-size:clamp(26px,4vw,52px);border-bottom:1px solid currentColor;overflow-wrap:anywhere}
+.cl{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:32px;font-size:15px}
+footer{background:var(--ink);color:color-mix(in srgb,var(--bg) 55%,var(--ink));font-size:13px;padding-block:20px calc(20px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+footer .in{display:flex;justify-content:space-between;gap:16px;border-top:1px solid color-mix(in srgb,var(--bg) 20%,var(--ink));padding-top:16px}
+
+@media(max-width:900px){.row{grid-template-columns:36px minmax(0,1fr) 120px 64px}.row .d{display:none}.svc{grid-template-columns:1fr}.svc div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:16px}.svc .price{grid-row:span 2;margin:0}}
+@media(max-width:720px){.hero-head{grid-template-columns:1fr;gap:24px}.split{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
+@media(max-width:600px){.row{grid-template-columns:28px minmax(0,1fr) 64px;gap:12px}.row .k{display:none}.top{flex-direction:column;gap:10px}.svc div{grid-template-columns:1fr}.svc .price{grid-row:auto;margin:12px 0 0}}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+</style>
+
+<header>
+  <div class="top">
+    <a class="brand" href="#">CapturedbyKelo</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a><a href="#photo-film">Photo</a><a href="#photo-film">Film</a><a href="services.html">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="band hero">
+  <div class="in hero-head">
+    <h1>Stories told<br>from the inside.</h1>
+    <dl class="facts">
+      <div><dt>Kelo</dt><dd>Filmmaker and photographer</dd></div>
+      <div><dt>Based</dt><dd>Hoofddorp / Amsterdam</dd></div>
+      <div><dt>Status</dt><dd class="avail">Available for projects</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sheet" aria-label="Contact sheet of recent frames">
+  <div class="strip" id="strip"></div>
+  <div class="sheet-ctl">
+    <span>Photo and film, recent frames</span>
+    <div><button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="in">
+    <div class="label"><b>Selected work</b><span>2025 to 2026</span></div>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<section class="band" id="photo-film" style="padding-top:0">
+  <div class="in">
+    <div class="label"><b>Photo and film</b><span>Equal parts</span></div>
+    <div class="split">
+      <div>
+        <div class="col-h"><h2>Photography</h2><span>Sport, portrait, editorial</span></div>
+        <div class="photos">
+          <a href="project.html#mazk"><img src="assets/stills/mazk-02.jpg" alt="MAZK lookbook portrait" loading="lazy"></a>
+          <a href="project.html#gaya"><img src="assets/stills/gaya-02.jpg" alt="Activewear on white" loading="lazy"></a>
+          <a href="project.html#jayway"><img src="assets/stills/jayway-01.jpg" alt="Jayway under the OBA sign" loading="lazy"></a>
+          <a href="project.html#courtside"><img src="assets/bv4.jpg" alt="Player waiting at the free-throw line" loading="lazy"></a>
+        </div>
+      </div>
+      <div class="film">
+        <div class="col-h" style="grid-column:1/-1"><h2>Film</h2><span>Events, brands, drone</span></div>
+        <a class="ph wide" href="project.html#afroday"><video src="assets/film/afroday.mp4" poster="assets/film/afroday.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Afro Day short film loop"></video><span class="tc">Afro Day</span></a>
+        <a class="ph sm" href="project.html#armel"><video src="assets/film/armel.mp4" poster="assets/film/armel.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Armel barber studio loop"></video><span class="tc">Armel</span></a>
+        <a class="ph sm" href="project.html#ruach"><img src="assets/camera_ruach.jpg" alt="Camera monitor filming RUACH on stage" loading="lazy"><span class="tc">RUACH</span><span class="play"></span></a>
+        <div class="reels">
+          <a href="https://www.instagram.com/reel/DVWmSs-iFWs/"><span>RUACH 26 official promo, drone</span><span>@ruachconferences</span></a>
+          <a href="https://www.instagram.com/reel/DLvK8ZNMbP3/"><span>Brussels Media Day, opening aerial</span><span>@radiantmedia.eu</span></a>
+          <a href="https://www.instagram.com/reel/DRo5X3HDAED/"><span>Multicam worship edit</span><span>@radiantmedia.eu</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="band" id="about" style="padding-top:0">
+  <div class="in">
+    <div class="label"><b>About</b><span>Ghanaian-Dutch</span></div>
+    <div class="about">
+      <div class="pics"><figure><div class="pic"><img src="assets/about_cd.jpg" alt="Kelo from behind in a Creative Director jacket, filming at the side of the stage" loading="lazy" style="object-position:50% 40%"></div><figcaption>On the job, Limoblaze, Rotterdam</figcaption></figure><figure><div class="pic"><img src="assets/about_portrait.jpg" alt="Portrait of Kelo in glasses and a black hoodie" loading="lazy" style="object-position:50% 25%"></div><figcaption>Kelo</figcaption></figure></div>
+      <div>
+        <blockquote>I've been the one wanting to be heard, so I tell people's stories from the inside.</blockquote>
+        <p>I'm Kelo, a filmmaker, photographer and editor around Hoofddorp and Amsterdam. I work with artists, small businesses, churches, schools and agencies, and I produce video with Radiant Media. Everything I shoot, I cut and grade myself.</p>
+        <p class="clients">Armel The Barber Studio<span>/</span>MAZK<span>/</span>Sanity TV<span>/</span>BV Hoofddorp<span>/</span>Salt and Light<span>/</span>Muziek op Afstand<span>/</span>A’DAM Music School<span>/</span>Soho House<span>/</span>In Real Life Amsterdam<span>/</span>Hogeschool Inholland<span>/</span>Radiant Media<span>/</span>RUACH<span>/</span>YACHAD<span>/</span>Euro Youth Congress</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="in">
+    <div class="label"><b>Contact</b><span>Replies within a day</span></div>
+    <h2>Let's make<br>something.</h2>
+    <a class="mail" href="mailto:capturedbykelo@gmail.com">capturedbykelo@gmail.com</a>
+    <div class="cl">
+      <a class="link" href="https://instagram.com/capturedbykelo">Instagram</a>
+      <a class="link" href="https://youtube.com/@CapturedbyKelo247">YouTube</a>
+      <a class="link" href="services.html">Services and rates</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="in"><span>© 2026 CapturedbyKelo</span><span>Netherlands</span></div></footer>
+
+<script>
+{
+const frames=[
+  {src:'assets/stills/mazk-01.jpg',r:1066/1600,t:'Photo',c:'MAZK',alt:'MAZK lookbook portrait',u:'mazk'},
+  {src:'assets/film/afroday.jpg',vid:'assets/film/afroday.mp4',r:16/9,t:'Film',c:'Afro Day',alt:'Afro Day short film',u:'afroday'},
+  {src:'assets/stills/gaya-08.jpg',r:1067/1600,t:'Photo',c:'Fitness shoot',alt:'Activewear, low angle',u:'gaya'},
+  {src:'assets/film/adam.jpg',vid:'assets/film/adam.mp4',r:9/16,t:'Film',c:'A\u2019DAM Music School',alt:'Masterclass recap',u:'adam'},
+  {src:'assets/film/whatuprg.jpg',vid:'assets/film/whatuprg.mp4',r:16/9,t:'Film',c:'WHATUPRG',alt:'WHATUPRG live',u:'whatuprg'},
+  {src:'assets/stills/jump-02.jpg',r:1066/1600,t:'Photo',c:'Long jump',alt:'Long jump into the sand',u:'jump'},
+  {src:'assets/film/armel.jpg',vid:'assets/film/armel.mp4',r:16/9,t:'Film',c:'Armel, Hoofddorp',alt:'Barber studio',u:'armel'},
+  {src:'assets/stills/jayway-02.jpg',r:1600/1066,t:'Photo',c:'Jayway',alt:'Jayway at OBA Next Lab',u:'jayway'},
+  {src:'assets/film/kenaan.jpg',vid:'assets/film/kenaan.mp4',r:9/16,t:'Film',c:'Durand Bernarr',alt:'Durand Bernarr live at Melkweg',u:'durand'},
+  {src:'assets/stills/live-01.jpg',r:1600/1066,t:'Photo',c:'Live sets',alt:'DJ behind the decks',u:'live'},
+  {src:'assets/stills/durand-05.jpg',r:1066/1600,t:'Photo',c:'Durand Bernarr',alt:'Durand Bernarr against the Melkweg poster wall',u:'durand'},
+  {src:'assets/film/limoraw.jpg',vid:'assets/film/limoraw.mp4',r:16/9,t:'Film',c:'Limoblaze, Rotterdam',alt:'Limoblaze live in Rotterdam',u:'limo'}
+];
+const strip=document.getElementById('strip');
+strip.innerHTML=frames.map((f,i)=>`<a class="frame" href="project.html#${f.u}" style="aspect-ratio:${f.r.toFixed(3)} / 1.07"><div class="ph">${f.vid?`<video src="${f.vid}" poster="${f.src}" autoplay muted loop playsinline preload="metadata" aria-label="${f.alt}"></video><span class="play"></span>`:`<img src="${f.src}" alt="${f.alt}" ${i>2?'loading="lazy"':''}>`}</div><figcaption><span><b>${String(i+1).padStart(2,'0')}</b> ${f.c}</span><span>${f.t}</span></figcaption></a>`).join('');
+const step=d=>{const items=[...strip.children];const x=strip.scrollLeft;let target=d>0?items.find(el=>el.offsetLeft-strip.offsetLeft>x+4):[...items].reverse().find(el=>el.offsetLeft-strip.offsetLeft<x-4);if(target)strip.scrollTo({left:target.offsetLeft-strip.offsetLeft,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const work=[
+  {s:'durand',t:'Durand Bernarr',d:'WorldPride at Melkweg, Amsterdam',k:'Film and photo',img:'assets/stills/durand-01.jpg'},
+  {s:'limo',t:'Limoblaze',d:'Live concert, Rotterdam',k:'Film',img:'assets/stills/limoraw-01.jpg'},
+  {s:'whatuprg',t:'WHATUPRG',d:'Live set, Limoblaze night',k:'Film',img:'assets/stills/whatuprg-01.jpg'},
+  {s:'moa',t:'Muziek op Afstand',d:'Live brass band set',k:'Film',img:'assets/stills/moa-02.jpg'},
+  {s:'mazk',t:'MAZK',d:'Move With Confidence lookbook',k:'Photo',img:'assets/stills/mazk-05.jpg'},
+  {s:'adam',t:'A\u2019DAM Music School',d:'Masterclass recap',k:'Film',img:'assets/film/adam.jpg'},
+  {s:'ruach',t:'RUACH Conference',d:'Event coverage and drone, Brussels',k:'Film',img:'assets/ruached.jpg'},
+  {s:'afroday',t:'Afro Day',d:'Short film',k:'Film',img:'assets/film/afroday.jpg'},
+  {s:'nesh',t:'Nesh x Sanity TV',d:'Behind the scenes, studio shoot',k:'Film',img:'assets/stills/nesh-02.jpg'},
+  {s:'sap',t:'Weet je nog',d:'Sap editie',k:'Film',img:'assets/stills/sap-01.jpg'},
+  {s:'jayway',t:'Jay-Way',d:'ZoFM recap and portraits',k:'Film and photo',img:'assets/film/zofm.jpg'},
+  {s:'gaya',t:'Fitness shoot',d:'Activewear with Gaya',k:'Photo',img:'assets/stills/gaya-03.jpg'},
+  {s:'inholland',t:'Hogeschool Inholland',d:'Campus reels and drone',k:'Film',img:'assets/inholland_wave.jpg'},
+  {s:'courtside',t:'BV Hoofddorp',d:'Basketball, courtside',k:'Photo',img:'assets/bv2.jpg'},
+  {s:'roma',t:'Roma',d:'Portrait and lifestyle',k:'Photo',img:'assets/roma.jpg'},
+  {s:'armel',t:'Armel The Barber Studio',d:'Monthly content, Hoofddorp',k:'Film and photo',img:'assets/stills/armel-01.jpg'},
+  {s:'live',t:'Live sets',d:'DJ and vocals',k:'Photo',img:'assets/stills/live-04.jpg'},
+  {s:'jump',t:'Long jump',d:'Athletics, trackside',k:'Photo',img:'assets/stills/jump-02.jpg'}
+];
+document.getElementById('rows').innerHTML=work.map((w,i)=>`<a class="row" href="project.html#${w.s}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${w.t}</h3><span class="d">${w.d}</span><span class="k">${w.k}</span><span class="th ${w.img?'':'blank'}">${w.img?`<img src="${w.img}" alt="" loading="lazy">`:''}</span></a>`).join('');
+}
+</script>

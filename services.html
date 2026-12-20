@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services — CapturedbyKelo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed, a photographer's book: one project per spread
+   IDEA a printed portfolio spread: film frame on top, stills laid out beneath, credits in the margin
+   PICTURE the 16:9 film frame, full width, with the stills grid under it
+   COLOUR AND TYPE white paper, black ink, one caption grey; Instrument Serif + Inter Tight
+   LAYOUT title and facts across the top, film full width, write-up beside credits, stills in columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0a0a0a,#f3f3f1);--mute:light-dark(#6f6f6c,#9a9a96);--line:light-dark(#e3e3e0,#262624);--tile:light-dark(#111,#1b1b1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,video{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .6s ease}
+a:hover img,figure:hover img,.film:hover video,.vfilm:hover video{filter:grayscale(0)}
+.band{padding-block:clamp(32px,5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+.label{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:clamp(20px,3vw,36px);font-size:14px;color:var(--mute)}
+.label b{color:var(--ink);font-weight:500}
+.link{border-bottom:1px solid currentColor;padding-bottom:2px}
+.link:hover{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-block:22px 0;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.brand{font-family:'Instrument Serif',Georgia,serif;font-size:26px;letter-spacing:-.01em}
+nav{display:flex;gap:clamp(16px,2.4vw,32px);font-size:15px;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--mute);white-space:nowrap}
+nav a:hover,nav a.on{color:var(--ink)}
+@media(max-width:600px){.top{flex-direction:column;gap:10px}}
+</style>
+<header>
+  <div class="top">
+    <a class="brand" href="index.html">CapturedbyKelo</a>
+    <nav aria-label="Main">
+      <a href="index.html#work">Work</a><a href="index.html#photo-film">Photo</a><a href="index.html#photo-film">Film</a><a class="on" href="services.html">Services</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,4vw,64px);align-items:end}
+h1{font-size:clamp(48px,7.4vw,100px);line-height:.96}
+.intro p{margin:0;font-size:18px;color:var(--mute);max-width:38ch}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.svc article{border-top:1px solid var(--ink);padding-top:16px}
+.svc h2{font-size:30px}
+.price{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(48px,5.4vw,72px);line-height:1;margin:18px 0 6px;white-space:nowrap}
+.price small{font-family:'Inter Tight',sans-serif;font-size:14px;color:var(--mute);margin-left:6px}
+.svc p{margin:12px 0 0;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,40px)}
+.steps div{border-top:1px solid var(--line);padding-top:14px}
+.steps b{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:26px;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute);font-size:15px}
+.terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,40px)}
+.terms div{border-top:1px solid var(--line);padding-top:14px;font-size:15px;color:var(--mute)}
+.terms b{display:block;color:var(--ink);font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.1}
+@media(max-width:900px){.svc{grid-template-columns:1fr}.svc article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:16px}.svc .price{grid-row:span 2;margin:0}.steps,.terms{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.intro{grid-template-columns:1fr}}
+@media(max-width:600px){.svc article{grid-template-columns:1fr}.svc .price{grid-row:auto;margin:12px 0 0}}
+</style>
+<section class="band">
+  <div class="in intro">
+    <h1>Services<br>and rates.</h1>
+    <p>Three ways to work together. These are starting rates. Send a short brief and you get a quote for your exact project.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <div class="label"><b>What I do</b><a class="link" href="mailto:capturedbykelo@gmail.com?subject=Quote%20request">Ask for a quote</a></div>
+    <div class="svc">
+      <article><h2>Video editing</h2><p class="price">€35<small>per video, from</small></p><p>Reels, event recaps, brand films and drone edits, graded in DaVinci Resolve.</p></article>
+      <article><h2>Videography</h2><p class="price">€120<small>per day, from</small></p><p>Events, artists, businesses and documentary on Canon R6, with drone available.</p></article>
+      <article><h2>Photography</h2><p class="price">€80<small>per hour, from</small></p><p>Portraits, sports, events and editorial, delivered as an edited gallery.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <div class="label"><b>How it works</b><span>Four steps</span></div>
+    <div class="steps">
+      <div><b>Brief</b><p>Tell me what you’re making, where and when.</p></div>
+      <div><b>Quote</b><p>You get a clear quote. A 30% deposit confirms the booking.</p></div>
+      <div><b>Shoot and edit</b><p>I shoot it, then cut, grade and finish it myself.</p></div>
+      <div><b>Delivery</b><p>Delivered within 7 days, with one round of revisions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="in">
+    <div class="label"><b>Terms</b><span>capturedbykelo@gmail.com</span></div>
+    <div class="terms">
+      <div><b>30%</b>deposit to book</div>
+      <div><b>7 days</b>delivery</div>
+      <div><b>1 round</b>of revisions</div>
+      <div><b>14 days</b>to pay</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.next{display:block;background:var(--ink);color:var(--bg)}
+.next .in{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.next small{display:block;font-size:14px;color:color-mix(in srgb,var(--bg) 60%,var(--ink));margin-bottom:10px}
+.next h2{font-size:clamp(44px,7vw,96px);line-height:.95}
+.next .arrow{font-size:clamp(32px,4vw,56px);font-family:'Instrument Serif',Georgia,serif;transition:transform .3s ease}
+.next:hover .arrow{transform:translateX(8px)}
+footer{background:var(--ink);color:color-mix(in srgb,var(--bg) 55%,var(--ink));font-size:13px;padding-block:0 calc(20px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid color-mix(in srgb,var(--bg) 20%,var(--ink));padding-top:16px}
+footer a{border-bottom:1px solid currentColor}
+</style>
+<a class="band next" href="mailto:capturedbykelo@gmail.com?subject=Quote%20request"><div class="in"><div><small>Know roughly what you need? Email capturedbykelo@gmail.com</small><h2>Ask for a quote</h2></div><span class="arrow">→</span></div></a>
+<footer><div class="in"><span>© 2026 CapturedbyKelo</span><span>capturedbykelo@gmail.com · <a href="index.html#contact">Contact</a></span></div></footer>
+
+</body>
+</html>
