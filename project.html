@@ -143,6 +143,7 @@ footer a{border-bottom:1px solid currentColor}
 <a class="band next" id="next" href="#"><div class="in"><div><small>Next project</small><h2 id="nexttitle"></h2></div><span class="arrow">→</span></div></a>
 <footer><div class="in"><span>© 2026 CapturedbyKelo</span><span>capturedbykelo@gmail.com · <a href="index.html#contact">Contact</a></span></div></footer>
 
+<script src="assets/js/hls.min.js"></script>
 <script>
 {
 const IG='https://instagram.com/capturedbykelo';
@@ -242,7 +243,24 @@ const P=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const host=u=>u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0].replace('.com','');
-const vid=f=>`<video src="${esc(f.video)}" poster="${esc(f.poster)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(f.label)}"></video><button class="snd" type="button" aria-pressed="false">Sound on</button>`;
+const CDN='https://vz-e515a6bb-341.b-cdn.net/';
+const BUNNY={ruach:'8dc22492-47d5-4511-9561-1e837c343843',parels:'58786b4f-6a26-479b-968f-a234c2fabd5c',whatuprg30:'18a80fa7-2d99-4b48-8925-b7d8b5576855',limo88:'5411fe4c-4f33-4853-a381-4fec13c8720c',sap:'080a62b5-71f8-4532-ae76-ef7d4d8d9456',moa:'ec6f998f-353b-4812-96f1-9c11349bfea0',kenaan:'93183aee-43bc-4546-be18-1e265128f7d6',armel:'0b7a8324-23cb-4599-81a9-a0b4b37b7623',adam:'29592d4c-67db-48c8-b467-6b95a7d1b81e'};
+const stem=u=>(u.split('/').pop()||'').replace(/\.mp4$/,'');
+let HLS=[];
+function stream(v){
+  const id=BUNNY[stem(v.dataset.mp4)];
+  if(!id){v.src=v.dataset.mp4;return}
+  const url=CDN+id+'/playlist.m3u8';
+  const fallback=()=>{if(v.src!==v.dataset.mp4){v.src=v.dataset.mp4;v.play().catch(()=>{})}};
+  if(window.Hls&&Hls.isSupported()){
+    const h=new Hls({startLevel:-1,capLevelToPlayerSize:true,maxBufferLength:20});
+    h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal){h.destroy();fallback()}});
+    h.loadSource(url);h.attachMedia(v);HLS.push(h);
+  } else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;v.addEventListener('error',fallback,{once:true})}
+  else v.src=v.dataset.mp4;
+  v.play().catch(()=>{});
+}
+const vid=f=>`<video data-mp4="${esc(f.video)}" poster="${esc(f.poster)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(f.label)}"></video><button class="snd" type="button" aria-pressed="false">Sound on</button>`;
 const credits=p=>p.credits.map(c=>/^https?:/.test(c[1])
     ? `<a href="${esc(c[1])}"><span>${esc(c[0])}</span><span>${esc(host(c[1]))} ↗</span></a>`
     : `<div><span>${esc(c[0])}</span><span>${esc(c[1])}</span></div>`).join('');
@@ -274,6 +292,8 @@ function show(){
   } else if(!(p.stills||[]).length){
     $('filmslot').innerHTML=`<div class="empty"><div><b>Film and stills go here</b>Drop them in <code>Documents / CBK Website / ${esc(p.s)}</code> and this page fills in.</div></div>`;
   } else $('filmslot').innerHTML='';
+  HLS.forEach(h=>h.destroy());HLS=[];
+  $('filmslot').querySelectorAll('video[data-mp4]').forEach(stream);
   const pairs=[...$('filmslot').querySelectorAll('.snd')].map(b=>[b.previousElementSibling,b]);
   const setS=(v,b,on)=>{v.muted=!on;b.textContent=on?'Sound off':'Sound on';b.setAttribute('aria-pressed',String(on))};
   pairs.forEach(([v,b])=>b.onclick=()=>{const on=v.muted;pairs.forEach(([w,c])=>setS(w,c,false));if(on){setS(v,b,true);v.currentTime=0;v.play().catch(()=>{})}});
