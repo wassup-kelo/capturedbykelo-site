@@ -94,6 +94,7 @@ h1{font-size:clamp(48px,7.4vw,100px);line-height:.96}
 .vfilm .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:14px 16px;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .vside .story{grid-template-columns:1fr;gap:28px}
 .vsplit.reel{margin-top:clamp(40px,6vw,96px)}
+.film.film2{margin-top:clamp(24px,3vw,48px)}
 .loop{position:absolute;left:16px;top:14px;font-size:12px;color:#fff;opacity:.85}
 @media(max-width:720px){.vsplit{grid-template-columns:1fr}.vfilm{max-height:none;max-width:420px;width:100%;margin:0 auto}}
 @media(max-width:600px){.play{width:60px;height:60px}.play::after{border-left-width:14px;border-top-width:9px;border-bottom-width:9px}.empty{aspect-ratio:auto;min-height:220px}}
@@ -186,7 +187,8 @@ const P=[
    text:'Worship nights and talks in Brussels, filmed for Radiant Media. My drone footage features in the official RUACH 26 announcement.',
    credits:[['Videography','Kelo'],['Production','Radiant Media'],['RUACH 26 promo','https://www.instagram.com/reel/DVWmSs-iFWs/'],['Brussels Media Day','https://www.instagram.com/reel/DLvK8ZNMbP3/']]},
   {s:'afroday',t:'Afro Day',sub:'Short film',client:'',place:'Rotterdam',year:'2026',role:'Film',
-   film:{video:'assets/film/afroday.mp4',poster:'assets/film/afroday.jpg',label:'Night cut, 0:44'},
+   film:{video:'assets/film/afroday-film.mp4',poster:'assets/film/afroday-film.jpg',label:'Short film, 3:24'},
+   film2:{video:'assets/film/afroday.mp4',poster:'assets/film/afroday.jpg',label:'BTS cut, 0:44'},
    stills:st('afroday',8,['Walking the graffiti tunnel','Looking up under the streetlights','Flowers in her hair','Stars in the afro','Gold ring, close','Bangles in the dance','Mid-song in the street','Laughing under the lights']),
    text:'A night-time short about culture and the stories passed down from one generation to the next, shot on the street with the people who carry them.',
    credits:[['Direction, camera and edit','Kelo']]},
@@ -262,6 +264,7 @@ function show(){
     $('filmslot').innerHTML=`<div class="vsplit"><div class="vfilm">${vid(f)}<span class="cap"><span>${esc(f.label)}</span></span></div><div class="vside"><div class="label"><b>About the project</b><span>${esc(p.role)}</span></div><div class="story"><p>${esc(p.text)}</p><div class="credits">${credits(p)}</div></div></div></div>`;
   } else if(f&&f.video){
     $('filmslot').innerHTML=`<div class="film">${vid(f)}<span class="cap"><span>${esc(f.label)}</span><span></span></span></div>`;
+    if(p.film2)$('filmslot').innerHTML+=`<div class="film film2">${vid(p.film2)}<span class="cap"><span>${esc(p.film2.label)}</span><span></span></span></div>`;
     if(p.reel){
       story=false;
       $('filmslot').innerHTML+=`<div class="vsplit reel"><div class="vfilm">${vid(p.reel)}<span class="cap"><span>${esc(p.reel.label)}</span></span></div><div class="vside"><div class="label"><b>About the project</b><span>${esc(p.role)}</span></div><div class="story"><p>${esc(p.text)}</p><div class="credits">${credits(p)}</div></div></div></div>`;
